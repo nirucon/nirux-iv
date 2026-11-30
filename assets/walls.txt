@@ -7,7 +7,7 @@
 
 wall FIRST LIGHT
 echo IT IS ONLY NOISE. BREAK IT.
-echo I WILL ALWAYS COME BACK TO YOU.
+echo I WILL ALWAYS COME BACK.
 map
 ...............
 ...............
@@ -19,7 +19,7 @@ map
 
 wall THE RIM
 echo SOME NOISE HAS HARDENED.
-echo IT TAKES MORE THAN ONE TOUCH.
+echo IT NEEDS MORE THAN ONE.
 map
 ...............
 2.............2
@@ -32,7 +32,7 @@ hhhhh2...2hhhhh
 ..aaaaa2aaaaa..
 
 wall BREACH
-echo THOSE ARE STONES OF THE FIREWALL.
+echo STONES OF THE FIREWALL.
 echo THEY HOLD. GO ROUND THEM.
 map
 ...............
@@ -46,7 +46,7 @@ map
 #.hhhhhhhhhhh.#
 
 wall SIGNAL GAPS
-echo BITS OF THE CORE ARE CAUGHT IN IT.
+echo BITS OF THE CORE ARE IN IT.
 echo CATCH THEM ON THE SHIELD.
 map
 ...............
@@ -60,7 +60,7 @@ map
 ....kkkkkkk....
 
 wall CHAIN
-echo PACKETS OF NOISE, PACKED TIGHT.
+echo PACKETS OF NOISE.
 echo ONE SPARK AND THEY ALL GO.
 map
 ...............
@@ -92,8 +92,9 @@ map
 ..e?eeeeeee?e..
 
 wall FIRST SEED
-echo A SEED OF THE STATIC. IT REGROWS
-echo WHAT YOU BREAK. KILL IT FIRST.
+echo A SEED OF THE STATIC.
+echo IT REGROWS WHAT YOU BREAK.
+echo KILL IT FIRST.
 static WE GROW WHERE YOU BREAK.
 map
 ...............
@@ -107,8 +108,8 @@ map
 ....eeeeeee....
 
 guardian THE BREACHER
-echo IT RAMS THE FIREWALL FROM OUTSIDE.
-echo ITS CORE GLOWS UNDER THE HULL.
+echo IT RAMS THE FIREWALL.
+echo ITS CORE GLOWS UNDERNEATH.
 static WE WILL OPEN YOUR WALL.
 opt boss=breacher
 map
@@ -128,8 +129,8 @@ map
 # GLASS DUNES: the wind, glass panes, mirrors, deflectors and forks.
 
 wall DUNE WIND
-echo THE WIND OFF THE DUNES PULLS ME.
-echo WATCH THE SAND TO SEE WHICH WAY.
+echo THE WIND PULLS ME.
+echo THE SAND SHOWS WHICH WAY.
 opt wind=1.0
 map
 ...............
@@ -157,7 +158,7 @@ map
 .cgggggggggggc.
 
 wall MIRAGE
-echo MIRRORS. THEY THROW ME STRAIGHT
+echo MIRRORS THROW ME STRAIGHT
 echo BACK THE WAY I CAME.
 map
 ...............
@@ -172,7 +173,7 @@ map
 
 wall SLOPES
 echo THE DEFLECTORS NEVER BREAK.
-echo THEY BEND ME. USE THE ANGLES.
+echo THEY BEND ME. USE THEM.
 opt wind=0.5
 map
 ...............
@@ -186,8 +187,8 @@ map
 ..iiii...iiii..
 
 wall FORKS IN THE SAND
-echo FORKED NOISE. HIT IT AND IT SPLITS.
-echo TWO HALVES, TWO MORE TOUCHES.
+echo FORKED NOISE SPLITS IN TWO.
+echo TWO HALVES, TWO TOUCHES.
 map
 ...............
 .fffffffffffff.
@@ -216,7 +217,7 @@ map
 .jjjjj?j?jjjjj.
 
 wall HOURGLASS
-echo SOMETHING TURNS IN THE DUNES.
+echo SOMETHING TURNS OUT THERE.
 echo ITS SHAPE IS IN THE NOISE.
 static TIME IS EMPTY TOO.
 opt wind=0.8
@@ -236,8 +237,8 @@ map
 .3333333333333.
 
 guardian THE SANDGLASS
-echo ONLY THE LIT BULB CAN BE HURT.
-echo IT TURNS. WAIT FOR THE LIGHT.
+echo ONLY THE LIT BULB CAN HURT.
+echo IT TURNS. WAIT FOR LIGHT.
 static WE POUR. WE FILL.
 opt boss=sandglass wind=0.5
 map
@@ -259,8 +260,8 @@ map
 # Reaper's scythe.
 
 wall VISOR LIGHT
-echo IT IS DARK HERE. I AM YOUR LIGHT,
-echo AND YOUR VISOR SEES WHAT IT FACES.
+echo IT IS DARK. I AM A LIGHT,
+echo AND YOUR VISOR SEES UP.
 opt dark
 map
 ...............
@@ -273,8 +274,8 @@ map
 .ddddd...ddddd.
 
 wall CRON
-echo A CRON BELL. EVERY RING MAKES ME
-echo FASTER FOR A WHILE.
+echo A CRON BELL. EVERY RING
+echo MAKES ME FASTER A WHILE.
 opt bell=tempo
 map
 ...............
@@ -289,8 +290,8 @@ map
 ...kkk...kkk...
 
 wall LOCKED CRYPT
-echo LOCKED NOISE. I CANNOT BREAK IT.
-echo A WEAPON CAN. LOOK FOR ONE.
+echo LOCKED. I CANNOT BREAK IT.
+echo A WEAPON CAN. FIND ONE.
 opt bell=tempo
 map
 ...............
@@ -304,8 +305,8 @@ map
 ...k!k...k?k...
 
 wall BELL TOWER
-echo THESE BELLS MOVE THE WHOLE WALL.
-echo EVERY RING SHIFTS THE ROWS.
+echo THESE BELLS MOVE THE WALL.
+echo EVERY RING SHIFTS A ROW.
 opt bell=shift
 map
 ...............
@@ -336,10 +337,10 @@ map
 .2l2.2.2.2.2l2.
 
 wall REAPERS FIELD
-echo THE REAPER IS HERE. IT IS NOT
-echo AGAINST US. NOT TONIGHT.
-reaper THE NOISE IS NOT DEAD. IT IS MINE
-reaper TO CLEAR. TAKE MY EDGE.
+echo THE REAPER IS HERE.
+echo NOT AGAINST US. NOT TONIGHT.
+reaper THE NOISE IS MINE TO CLEAR.
+reaper TAKE MY EDGE.
 map
 ...............
 .k.k.k.k.k.k.k.
@@ -351,8 +352,8 @@ map
 .kkkkkkkkkkkkk.
 
 wall MIDNIGHT
-echo MIDNIGHT. THE SEEDS GROW IN THE
-echo DARK AND THE BELLS ARE AWAKE.
+echo MIDNIGHT. SEEDS IN THE DARK
+echo AND THE BELLS ARE AWAKE.
 static WE ARE IN THE DARK WITH YOU.
 opt dark bell=shift
 map
@@ -367,8 +368,8 @@ map
 .2.2.2.2.2.2.2.
 
 guardian THE BELL DAEMON
-echo THE GREAT CRON BELL HAS TURNED.
-echo STRIKE ITS CLAPPER FROM BELOW.
+echo THE GREAT BELL HAS TURNED.
+echo STRIKE ITS CLAPPER.
 static RING FOR US.
 opt boss=bell
 map
@@ -417,7 +418,7 @@ map
 .ccccccccccccc.
 
 wall SINKING
-echo THE WALL IS COMING DOWN ON US.
+echo THE WALL IS COMING DOWN.
 echo BREAK IT BEFORE IT SETTLES.
 static WE ARE HEAVY. WE SINK.
 opt descend=12
@@ -459,7 +460,7 @@ map
 
 wall ROOTS
 echo THE SEEDS HAVE TAKEN ROOT
-echo AND THE WALL SINKS WITH THEM.
+echo AND THE WALL SINKS.
 static OUR ROOTS GO DEEP.
 opt descend=14
 map
@@ -473,8 +474,8 @@ map
 ....ccccccc....
 
 wall CORE DUMP
-echo THE CORE DUMPED ITS MEMORY HERE.
-echo EVERYTHING IS IN IT. CAREFUL.
+echo THE CORE DUMPED ITS MEMORY.
+echo EVERYTHING IS IN IT.
 opt dark
 map
 ...............
@@ -488,8 +489,8 @@ map
 ...l...!...l...
 
 guardian THE FORKBOMB
-echo IT SPLITS EVERY TIME IT BREAKS.
-echo ONE, TWO, FOUR. BREAK THEM ALL.
+echo IT SPLITS WHEN IT BREAKS.
+echo ONE, TWO, FOUR. ALL OF THEM.
 static WE ARE MANY.
 opt boss=forkbomb
 map
@@ -513,8 +514,8 @@ map
 # THE EDGE: beyond the Firewall, where the Static waits. Everything at once.
 
 wall BEYOND THE FIREWALL
-echo WE ARE OUTSIDE THE FIREWALL NOW.
-echo THIS IS WHERE THE WALLS ARE MADE.
+echo WE ARE OUTSIDE THE WALL.
+echo THE WALLS ARE MADE HERE.
 static YOU CAME OUT. GOOD.
 map
 #.............#
@@ -527,8 +528,8 @@ map
 #.kkk.....kkk.#
 
 wall WE FILL
-echo SEEDS EVERYWHERE. THEY ARE ITS
-echo HANDS. CUT THEM OFF.
+echo SEEDS EVERYWHERE.
+echo THEY ARE ITS HANDS.
 static WE FILL WHAT IS EMPTY.
 opt regrow=5
 map
@@ -544,7 +545,7 @@ map
 .....k?!?k.....
 
 wall TIDE
-echo THE NOISE COMES IN LIKE A TIDE.
+echo THE NOISE COMES LIKE A TIDE.
 opt descend=10 move=1:0.7 move=4:0.9
 static WE RISE. WE FALL. WE STAY.
 map
@@ -556,7 +557,7 @@ map
 .2a2a2a2a2a2a2.
 
 wall TEETH
-echo IT HAS GROWN TEETH OF FIREWALL.
+echo IT GREW TEETH OF FIREWALL.
 echo IT LEARNED THAT FROM US.
 map
 ...............
@@ -587,8 +588,8 @@ map
 .k.k.k.k.k.k.k.
 
 wall STORM WALL
-echo WIND, BELLS AND PIPES. IT USES
-echo EVERYTHING IT HAS SEEN.
+echo WIND, BELLS AND PIPES.
+echo IT USES ALL IT HAS SEEN.
 opt wind=1.1 bell=tempo
 map
 .......B.......
@@ -604,8 +605,8 @@ map
 
 wall THE LAST WALL
 echo THE LAST WALL BEFORE IT.
-echo EVERYTHING YOU KNOW. TOGETHER.
-static YOU ARE ALMOST EMPTY, GUARDIAN.
+echo EVERYTHING AT ONCE.
+static YOU ARE NEARLY EMPTY.
 opt wind=0.6 bell=shift descend=16 move=9:0.6
 map
 .3s3.......3s3.
@@ -623,7 +624,8 @@ map
 
 guardian THE STATIC
 echo IT IS HERE. ALL OF IT.
-echo ITS EYE OPENS AND SHUTS. NOW, NIRUX.
+echo ITS EYE OPENS AND SHUTS.
+echo NOW, NIRUX.
 static WE FILL WHAT IS EMPTY.
 static AND YOU ARE SO VERY EMPTY.
 opt boss=static

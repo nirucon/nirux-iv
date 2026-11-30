@@ -129,7 +129,10 @@ fn the_shield_sends_the_signal_by_where_it_lands() {
         let hw = w.half_w() + w.ball_r();
         let expect = (off / hw).clamp(-1.0, 1.0) * 1.047;
         let got = b.dx.atan2(-b.dy);
-        assert!((got - expect).abs() < 0.02, "offset {off}: {got} not {expect}");
+        assert!(
+            (got - expect).abs() < 0.02,
+            "offset {off}: {got} not {expect}"
+        );
         // Never flatter than 60 degrees from straight up.
         assert!(-b.dy >= 0.49);
     }
@@ -205,7 +208,11 @@ fn the_firewall_and_deflectors_never_break_and_locks_need_a_weapon() {
     }
     assert_eq!(w.cells[3][3].k, K::Wall);
     assert_eq!(w.cells[3][4].k, K::DeflA);
-    assert_eq!(w.cells[3][6].k, K::Lock, "the signal alone cannot open a lock");
+    assert_eq!(
+        w.cells[3][6].k,
+        K::Lock,
+        "the signal alone cannot open a lock"
+    );
     w.damage(3, 6, 1, true);
     w.damage(3, 6, 1, true);
     assert_eq!(w.cells[3][6].k, K::Empty, "a weapon can");
@@ -278,7 +285,11 @@ fn a_mirror_sends_the_signal_back_the_way_it_came() {
         w.step(&Ctl::default());
     }
     let b = &w.balls[0];
-    assert!((b.dx + dx0).abs() < 0.02 && (b.dy + dy0).abs() < 0.02, "{:?}", (b.dx, b.dy));
+    assert!(
+        (b.dx + dx0).abs() < 0.02 && (b.dy + dy0).abs() < 0.02,
+        "{:?}",
+        (b.dx, b.dy)
+    );
     assert_eq!(w.cells[6][7].hp, 1, "and it cracked");
 }
 
@@ -472,7 +483,10 @@ fn hold_catches_the_signal_and_a_click_lets_it_go() {
         dx: 20.0,
         ..Ctl::default()
     });
-    assert!((w.balls[0].x - (w.shield_x + 6.0)).abs() < 0.5, "it rides along");
+    assert!(
+        (w.balls[0].x - (w.shield_x + 6.0)).abs() < 0.5,
+        "it rides along"
+    );
     w.step(&Ctl {
         press: true,
         ..Ctl::default()
@@ -492,7 +506,10 @@ fn pierce_cuts_through_and_heavy_hits_twice() {
     for _ in 0..40 {
         w.step(&Ctl::default());
     }
-    assert!((6..10).all(|r| w.cells[r][7].k == K::Empty), "all four in one pass");
+    assert!(
+        (6..10).all(|r| w.cells[r][7].k == K::Empty),
+        "all four in one pass"
+    );
     let mut w = blank();
     w.cells[8][7] = cell_of(b'2', Difficulty::Normal);
     w.apply(Pw::Heavy);
@@ -545,7 +562,10 @@ fn losing_the_signal_burns_a_life_and_brings_it_back() {
     assert_eq!(w.lost, 1);
     assert_eq!(w.weapon, None, "the weapon is lost with it");
     assert_eq!(w.balls.len(), 1);
-    assert!(w.balls[0].held.is_some(), "a new signal waits on the shield");
+    assert!(
+        w.balls[0].held.is_some(),
+        "a new signal waits on the shield"
+    );
 }
 
 #[test]
@@ -583,7 +603,10 @@ fn a_charged_pulse_cuts_a_column_and_a_quick_one_only_a_brick() {
     for _ in 0..60 {
         w.step(&Ctl::default());
     }
-    assert!((3..8).all(|r| w.cells[r][c].k == K::Empty), "charged: the whole column");
+    assert!(
+        (3..8).all(|r| w.cells[r][c].k == K::Empty),
+        "charged: the whole column"
+    );
     for r in 3..8 {
         w.cells[r][c] = Cell::of(K::Noise, 1, 0);
     }
@@ -652,7 +675,10 @@ fn guardians_are_hurt_only_at_their_weak_points() {
         let hit = boss::ball_hit(&w, weak.x + weak.w / 2.0, weak.y + weak.h / 2.0, 2.0).unwrap();
         assert!(hit.weak);
         boss::damage_from_ball(&mut w, hit, 1);
-        assert!(w.boss.as_ref().unwrap().hp < hp, "{k:?}: the weak point hurts");
+        assert!(
+            w.boss.as_ref().unwrap().hp < hp,
+            "{k:?}: the weak point hurts"
+        );
     }
     // The Static's eye only when open; the Sandglass only on the lit bulb.
     let mut b = Boss::new(BossK::Static, Difficulty::Normal);
@@ -660,7 +686,10 @@ fn guardians_are_hurt_only_at_their_weak_points() {
     assert!(b.parts().iter().all(|p| !p.weak));
     let mut b = Boss::new(BossK::Sandglass, Difficulty::Normal);
     b.flip = 10;
-    assert!(b.parts().iter().all(|p| !p.weak), "turning: nothing to hurt");
+    assert!(
+        b.parts().iter().all(|p| !p.weak),
+        "turning: nothing to hurt"
+    );
 }
 
 #[test]

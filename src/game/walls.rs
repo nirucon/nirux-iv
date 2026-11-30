@@ -44,18 +44,6 @@ pub enum BossK {
     Static,
 }
 
-impl BossK {
-    pub fn name(self) -> &'static str {
-        match self {
-            BossK::Breacher => "THE BREACHER",
-            BossK::Sandglass => "THE SANDGLASS",
-            BossK::BellDaemon => "THE BELL DAEMON",
-            BossK::Forkbomb => "THE FORKBOMB",
-            BossK::Static => "THE STATIC",
-        }
-    }
-}
-
 #[derive(Clone, Debug, PartialEq)]
 pub struct WallDef {
     pub name: String,
@@ -290,6 +278,9 @@ pub fn parse(text: &str) -> Result<Vec<WallDef>, String> {
     Ok(out)
 }
 
+/// The longest line a voice may say (it fits the field).
+pub const LINE: usize = 28;
+
 pub const VALID: &[u8] = b".acdehijk23#sfxm/\\bLPpQqBgl?!";
 
 /// Whether the ball can never break this map character.
@@ -324,8 +315,8 @@ pub fn validate(w: &WallDef) -> Vec<String> {
         }
     }
     for l in w.echo.iter().chain(&w.static_says).chain(&w.reaper) {
-        if l.len() > 36 {
-            p.push(format!("the line {l:?} is longer than 36"));
+        if l.len() > LINE {
+            p.push(format!("the line {l:?} is longer than {LINE}"));
         }
     }
     for pair in [(b'P', b'p'), (b'Q', b'q')] {
