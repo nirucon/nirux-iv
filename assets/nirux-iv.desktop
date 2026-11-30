@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NIRUX IV
+GenericName=Arcade Game
+Comment=NIRUX IV - The Firewall: an original C64 style paddle and ball game with its own SID-style music, five zones and five guardians
+Exec=nirux-iv
+Icon=nirux-iv
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=c64;commodore;arcade;paddle;ball;bricks;retro;sid;chiptune;nirux;
+StartupNotify=false
+StartupWMClass=nirux-iv

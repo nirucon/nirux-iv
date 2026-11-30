@@ -334,18 +334,26 @@ fn run(o: Opts) -> Result<(), Box<dyn std::error::Error>> {
             vid.set_fullscreen(fs)?;
         }
         if trace && (g.scr != last_scr || g.frames % 30 == 0) {
-            let (sx, balls, broken) = g
+            let (sx, balls, broken, held) = g
                 .play
                 .as_ref()
-                .map(|p| (p.w.shield_x, p.w.balls.len(), p.w.broken))
-                .unwrap_or((0.0, 0, 0));
+                .map(|p| {
+                    (
+                        p.w.shield_x,
+                        p.w.balls.len(),
+                        p.w.broken,
+                        p.w.balls.iter().filter(|b| b.held.is_some()).count(),
+                    )
+                })
+                .unwrap_or((0.0, 0, 0, 0));
             eprintln!(
-                "trace frame={} scr={:?} stage={} shield={:.1} balls={} broken={} grabbed={} raw={} lives={}",
+                "trace frame={} scr={:?} stage={} shield={:.1} balls={} held={} broken={} grabbed={} raw={} lives={}",
                 g.frames,
                 g.scr,
                 g.stage,
                 sx,
                 balls,
+                held,
                 broken,
                 vid.grabbed,
                 vid.raw_motion(),

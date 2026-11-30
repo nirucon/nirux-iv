@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xdotool x11-utils x11-apps python3
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        run: cargo clippy --locked --release --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --locked --release
+      - name: Release build
+        run: cargo build --release --locked
+      - name: Render the soundtrack
+        run: |
+          for s in title legend rim dunes crypt storage edge guardian clear gameover call ending; do
+            target/release/nirux-iv --render-wav "$s" "$RUNNER_TEMP/$s.wav" 20
+          done
+      - name: The autoplay clears every wall and guardian on every difficulty
+        run: target/release/nirux-iv --selftest
+      - name: A picture of every screen
+        run: |
+          for s in title story2 brief1 guardian5 wall1 wall15 wall30 boss1 boss5 pause clear over ending credits sprites; do
+            target/release/nirux-iv --snap "$s" 300 "$RUNNER_TEMP/$s.ppm"
+          done
+      - name: End-to-end X11 test
+        run: NIRUX_TEST_LOG="$RUNNER_TEMP/xvfb-trace.log" sh tests/xvfb.sh target/release/nirux-iv 99
+      - name: Install into a temporary home
+        run: |
+          T=$(mktemp -d)
+          R=$HOME
+          HOME="$T" CARGO_HOME="$R/.cargo" RUSTUP_HOME="$R/.rustup" \
+            CARGO_TARGET_DIR="$PWD/target" bash ./install.sh --no-deps
+          "$T/.local/bin/nirux-iv" --version | grep -qx "NIRUX IV $(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          test -f "$T/.local/share/applications/nirux-iv.desktop"
+          test -f "$T/.local/share/icons/hicolor/scalable/apps/nirux-iv.svg"
+          HOME="$T" bash ./uninstall.sh --purge
+          test ! -e "$T/.local/bin/nirux-iv"
+      - name: Shell scripts
+        run: bash -n install.sh && bash -n uninstall.sh && sh -n tests/xvfb.sh
+      - name: Keep the trace of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xvfb-trace
+          path: ${{ runner.temp }}/xvfb-trace.log
+          if-no-files-found: ignore
+          retention-days: 1
+
+  msrv:
+    # Cargo.toml declares rust-version 1.85, which is also Debian 13's rustc.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85
+      - name: Tests on the declared rust-version
+        run: cargo test --locked
