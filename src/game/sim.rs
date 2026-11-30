@@ -31,6 +31,8 @@ pub const LOST_Y: f32 = 206.0;
 /// The steepest the signal may fly flat: its vertical share never drops
 /// below this, so it never runs along a row forever.
 pub const MIN_DY: f32 = 0.42;
+/// The stage where the Reaper gives NIRUX the scythe.
+pub const REAPERS_FIELD: usize = 21;
 /// At most this many signals at once.
 pub const MAX_BALLS: usize = 12;
 /// Frames without progress before the anti-stall nudges the signal.
@@ -1378,7 +1380,8 @@ impl World {
         if s >= 17 {
             v.push(Pw::Homing);
         }
-        if s >= 19 {
+        // The Reaper lends its edge in its field.
+        if s >= REAPERS_FIELD {
             v.push(Pw::Scythe);
         }
         v
@@ -1388,6 +1391,9 @@ impl World {
     /// rarely (or always, for a weapon carrier).
     fn roll(&mut self, weapon: bool, good: bool) -> Pw {
         let weapons = self.weapons_open();
+        if weapon && self.stage == REAPERS_FIELD {
+            return Pw::Scythe;
+        }
         if weapon && !weapons.is_empty() {
             // The newest weapon a little more often.
             let i = if self.rng.chance(0.4) {

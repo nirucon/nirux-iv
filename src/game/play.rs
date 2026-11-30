@@ -216,7 +216,13 @@ impl Play {
         self.fx.update();
         if self.w.state == State::Cleared {
             self.clear_t += 1;
-            if self.clear_t > 100 {
+            // After the Static, a long moment for The Call.
+            let wait = if self.w.stage + 1 >= walls::STAGES {
+                480
+            } else {
+                100
+            };
+            if self.clear_t > wait {
                 return Outcome::Cleared;
             }
         }

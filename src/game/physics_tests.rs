@@ -396,6 +396,21 @@ fn carriers_drop_a_power_up_or_a_weapon() {
 }
 
 #[test]
+fn the_reaper_lends_the_scythe_in_its_field() {
+    assert_eq!(walls::get(REAPERS_FIELD).name, "REAPERS FIELD");
+    assert!(!walls::get(REAPERS_FIELD).reaper.is_empty());
+    let mut w = World::new(REAPERS_FIELD, Difficulty::Normal, 1);
+    let (r, c) = (0..ROWS)
+        .flat_map(|r| (0..COLS).map(move |c| (r, c)))
+        .find(|&(r, c)| w.cells[r][c].drop == 2)
+        .unwrap();
+    w.destroy(r, c);
+    assert_eq!(w.items.last().map(|i| i.pw), Some(Pw::Scythe));
+    let early = World::new(REAPERS_FIELD - 1, Difficulty::Normal, 1);
+    assert!(!early.weapons_open().contains(&Pw::Scythe));
+}
+
+#[test]
 fn power_ups_fall_onto_the_shield_and_take_effect() {
     let mut w = blank();
     w.balls.push(ball(100.0, 60.0, 0.4, -1.0));

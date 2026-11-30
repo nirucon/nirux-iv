@@ -823,8 +823,12 @@ fn victory(g: &Game, fb: &mut Fb) {
         if t < 200 {
             static_rows(fb, t, (200 - t) / 12, 0, 100);
         }
-        // ECHO's signal and the shield, together.
-        signal_toy(fb, t, 130, 20, 30);
+        // ECHO's signal and the shield, together, over the guardian.
+        if t > 200 {
+            crate::hero::draw(fb, 160, 46, 14.0, t, 1.0);
+        }
+        signal_toy(fb, t, 40, 14, 30);
+        signal_toy(fb, t + 60, 220, 14, 30);
         let score = format!("FINAL SCORE {:07}", g.stats.score);
         let lines = [
             "THE STATIC FALLS BACK INTO THE",

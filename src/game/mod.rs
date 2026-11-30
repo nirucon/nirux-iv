@@ -180,7 +180,8 @@ impl Game {
                 let song = self.stage_song();
                 self.music(Some(song));
             }
-            Scr::Clear => self.music(Some(SongId::Clear)),
+            // After the Static, The Call goes on playing.
+            Scr::Clear if self.stage + 1 < STAGES => self.music(Some(SongId::Clear)),
             Scr::Over => {
                 self.music(Some(SongId::GameOver));
                 self.sel = 0;
