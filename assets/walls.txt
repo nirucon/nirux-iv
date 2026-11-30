@@ -1,0 +1,642 @@
+# NIRUX IV - THE FIREWALL: the walls of noise and the guardians.
+# The format is described in src/game/walls.rs. Fifteen cells a row.
+
+# ---------------------------------------------------------------- zone 1
+# THE OUTER RIM: plain noise first, then hardened noise, firewall blocks,
+# bits, explosive packets, moving rows and the first static seed.
+
+wall FIRST LIGHT
+echo IT IS ONLY NOISE. BREAK IT.
+echo I WILL ALWAYS COME BACK TO YOU.
+map
+...............
+...............
+..hhhhhhhhhhh..
+..ccccccccccc..
+..aaaaaaaaaaa..
+..iiiiiiiiiii..
+..eeeeeeeeeee..
+
+wall THE RIM
+echo SOME NOISE HAS HARDENED.
+echo IT TAKES MORE THAN ONE TOUCH.
+map
+...............
+2.............2
+c2...........2c
+cc2.........2cc
+ccc2.......2ccc
+hhhh2.....2hhhh
+hhhhh2...2hhhhh
+.aaaaa2.2aaaaa.
+..aaaaa2aaaaa..
+
+wall BREACH
+echo THOSE ARE STONES OF THE FIREWALL.
+echo THEY HOLD. GO ROUND THEM.
+map
+...............
+.#.#.#.#.#.#.#.
+.ccccccccccccc.
+.c?ccccccccc?c.
+.ccccccccccccc.
+...............
+#.hhhhhhhhhhh.#
+#.hhhh?#?hhhh.#
+#.hhhhhhhhhhh.#
+
+wall SIGNAL GAPS
+echo BITS OF THE CORE ARE CAUGHT IN IT.
+echo CATCH THEM ON THE SHIELD.
+map
+...............
+.3333333333333.
+.3b.b.b.b.b.b3.
+.3.e.e.e.e.e.3.
+.3b.b.b.b.b.b3.
+.3.e.e.e.e.e.3.
+.33333...33333.
+...............
+....kkkkkkk....
+
+wall CHAIN
+echo PACKETS OF NOISE, PACKED TIGHT.
+echo ONE SPARK AND THEY ALL GO.
+map
+...............
+.aaaxaaaaaxaaa.
+.aaaaaaaaaaaaa.
+.jjjjjxjxjjjjj.
+.jjjjjjjjjjjjj.
+.iiixiiiiixiii.
+.iiiiiiiiiiiii.
+...............
+...2222x2222...
+
+wall DRIFT
+echo THE NOISE IS MOVING NOW.
+echo TIME YOUR SHOTS.
+opt move=2:0.5 move=5:0.7 move=8:0.4
+map
+...............
+.k.k.k.k.k.k.k.
+.....cccc......
+...............
+...............
+......hhhh.....
+...............
+...............
+....aaaaaa.....
+...............
+..22222222222..
+..e?eeeeeee?e..
+
+wall FIRST SEED
+echo A SEED OF THE STATIC. IT REGROWS
+echo WHAT YOU BREAK. KILL IT FIRST.
+static WE GROW WHERE YOU BREAK.
+map
+...............
+..aaaaa.aaaaa..
+..aaaaa.aaaaa..
+..aasaa.aasaa..
+..aaaaa.aaaaa..
+..aaaaa.aaaaa..
+...............
+....eee?eee....
+....eeeeeee....
+
+guardian THE BREACHER
+echo IT RAMS THE FIREWALL FROM OUTSIDE.
+echo ITS CORE GLOWS UNDER THE HULL.
+static WE WILL OPEN YOUR WALL.
+opt boss=breacher
+map
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+.?..a..!..a..?.
+
+# ---------------------------------------------------------------- zone 2
+# GLASS DUNES: the wind, glass panes, mirrors, deflectors and forks.
+
+wall DUNE WIND
+echo THE WIND OFF THE DUNES PULLS ME.
+echo WATCH THE SAND TO SEE WHICH WAY.
+opt wind=1.0
+map
+...............
+...............
+.........iii...
+.......iiiiii..
+.....iiijjjiii.
+...iiijjjjjjjj.
+.iiijjjj?jjjjj.
+jjjjjj222jjjjjj
+
+wall GLASSWORK
+echo GLASS BENDS ME WHEN I PASS.
+echo THE PANES BREAK BEHIND ME.
+opt wind=0.4
+map
+...............
+.ccccccccccccc.
+.cgggggggggggc.
+.cg.........gc.
+.cg..iiiii..gc.
+.cg..i?!?i..gc.
+.cg..iiiii..gc.
+.cg.........gc.
+.cgggggggggggc.
+
+wall MIRAGE
+echo MIRRORS. THEY THROW ME STRAIGHT
+echo BACK THE WAY I CAME.
+map
+...............
+.m.m.m.m.m.m.m.
+...............
+.jjjjjjjjjjjjj.
+.jmjjjjmjjjjmj.
+.jjjjjjjjjjjjj.
+...............
+..iiiiiiiiiii..
+..i?iiiiiii?i..
+
+wall SLOPES
+echo THE DEFLECTORS NEVER BREAK.
+echo THEY BEND ME. USE THE ANGLES.
+opt wind=0.5
+map
+...............
+..jjjjjjjjjjj..
+..jjj?jjj?jjj..
+..jjjjjjjjjjj..
+...............
+./...\.../...\.
+...............
+..iiii...iiii..
+..iiii...iiii..
+
+wall FORKS IN THE SAND
+echo FORKED NOISE. HIT IT AND IT SPLITS.
+echo TWO HALVES, TWO MORE TOUCHES.
+map
+...............
+.fffffffffffff.
+.f.f.f.f.f.f.f.
+...............
+.iiifffffffiii.
+.iii2222222iii.
+.iiifffffffiii.
+...............
+.j.j.j!j.j.j.j.
+
+wall SANDSTORM
+echo THE STORM IS RISING.
+echo HOLD ME STEADY.
+opt wind=1.3 move=3:0.6 move=6:0.8
+map
+...............
+.jjjjjjjjjjjjj.
+...............
+....iiiiii.....
+...............
+...............
+......gggg.....
+...............
+.2j2j2j2j2j2j2.
+.jjjjj?j?jjjjj.
+
+wall HOURGLASS
+echo SOMETHING TURNS IN THE DUNES.
+echo ITS SHAPE IS IN THE NOISE.
+static TIME IS EMPTY TOO.
+opt wind=0.8
+map
+.3333333333333.
+..jjjjjjjjjjj..
+...jjjjjjjjj...
+....jjj?jjj....
+.....iiiii.....
+......imi......
+.......g.......
+......igi......
+.....iiiii.....
+....jj!fjjj....
+...jjjjjjjjj...
+..jjjjjjjjjjj..
+.3333333333333.
+
+guardian THE SANDGLASS
+echo ONLY THE LIT BULB CAN BE HURT.
+echo IT TURNS. WAIT FOR THE LIGHT.
+static WE POUR. WE FILL.
+opt boss=sandglass wind=0.5
+map
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+.#.?..j.j..?.#.
+
+# ---------------------------------------------------------------- zone 3
+# THE UNDERCROFT: the dark, cron bells, locks for the weapons, and the
+# Reaper's scythe.
+
+wall VISOR LIGHT
+echo IT IS DARK HERE. I AM YOUR LIGHT,
+echo AND YOUR VISOR SEES WHAT IT FACES.
+opt dark
+map
+...............
+.ddddddddddddd.
+.dl.........ld.
+.d.kkkkkkkkk.d.
+.d.kkkkkkkkk.d.
+.d.kk.....kk.d.
+.dl.kk.l.kk.ld.
+.ddddd...ddddd.
+
+wall CRON
+echo A CRON BELL. EVERY RING MAKES ME
+echo FASTER FOR A WHILE.
+opt bell=tempo
+map
+...............
+.......B.......
+.....ddddd.....
+...ddddddddd...
+..dddkkkkkddd..
+..kkkkk?kkkkk..
+...............
+.2.2.2.2.2.2.2.
+...............
+...kkk...kkk...
+
+wall LOCKED CRYPT
+echo LOCKED NOISE. I CANNOT BREAK IT.
+echo A WEAPON CAN. LOOK FOR ONE.
+opt bell=tempo
+map
+...............
+.LLLLLLLLLLLLL.
+.LdddddddddddL.
+.Ld!ddddddd!dL.
+.LdddddddddddL.
+.LLLLLL.LLLLLL.
+...............
+...kkk...kkk...
+...k!k...k?k...
+
+wall BELL TOWER
+echo THESE BELLS MOVE THE WHOLE WALL.
+echo EVERY RING SHIFTS THE ROWS.
+opt bell=shift
+map
+...............
+...B.......B...
+..ddd.....ddd..
+..ddd.....ddd..
+..kkk.....kkk..
+..kkk..?..kkk..
+..ddd.....ddd..
+...............
+.kkkkkkkkkkkkk.
+
+wall GRAVE ROWS
+echo THE ROWS WALK IN THE DARK.
+echo LISTEN FOR THEM.
+opt dark move=2:0.5 move=5:0.6 move=8:0.45
+map
+...............
+...............
+..l.dddd.......
+...............
+...............
+.......kkkk.l..
+...............
+...............
+....ddddddd....
+...............
+.2l2.2.2.2.2l2.
+
+wall REAPERS FIELD
+echo THE REAPER IS HERE. IT IS NOT
+echo AGAINST US. NOT TONIGHT.
+reaper THE NOISE IS NOT DEAD. IT IS MINE
+reaper TO CLEAR. TAKE MY EDGE.
+map
+...............
+.k.k.k.k.k.k.k.
+.ddddddddddddd.
+.d!ddddddddd!d.
+.ddddddddddddd.
+.kkkkkkkkkkkkk.
+.kkkkk!k?kkkkk.
+.kkkkkkkkkkkkk.
+
+wall MIDNIGHT
+echo MIDNIGHT. THE SEEDS GROW IN THE
+echo DARK AND THE BELLS ARE AWAKE.
+static WE ARE IN THE DARK WITH YOU.
+opt dark bell=shift
+map
+...............
+.l...........l.
+..ddddd.ddddd..
+..ddsdd.ddsdd..
+..ddddd.ddddd..
+...............
+....kkkBkkk....
+...............
+.2.2.2.2.2.2.2.
+
+guardian THE BELL DAEMON
+echo THE GREAT CRON BELL HAS TURNED.
+echo STRIKE ITS CLAPPER FROM BELOW.
+static RING FOR US.
+opt boss=bell
+map
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+.dd.d..!..d.dd.
+
+# ---------------------------------------------------------------- zone 4
+# DEEP STORAGE: portals through the pipes, memory banks, walls that sink,
+# and the seeds taking root.
+
+wall PIPES
+echo THE OLD PIPES STILL RUN.
+echo SEND ME THROUGH ONE.
+map
+.......P.......
+.eeeeeeeeeeeee.
+.eeee?eeeeeeee.
+###############
+...............
+.cccc.....cccc.
+...............
+.......p.......
+
+wall MEMORY BANKS
+echo MEMORY BANKS. HARD, AND FULL
+echo OF BITS STILL WARM.
+map
+...............
+.e2e2e2e2e2e2e.
+.2b2b2b2b2b2b2.
+.e2e2e2e2e2e2e.
+...............
+.3333333333333.
+.e.e.e!e?e.e.e.
+...............
+.ccccccccccccc.
+
+wall SINKING
+echo THE WALL IS COMING DOWN ON US.
+echo BREAK IT BEFORE IT SETTLES.
+static WE ARE HEAVY. WE SINK.
+opt descend=12
+map
+.eeeeeeeeeeeee.
+.ccccccccccccc.
+.eeeeeeeeeeeee.
+.cc?ccccccc?cc.
+.eeeeeeeeeeeee.
+
+wall FORKBOMB FIELD
+echo FORKS AND PACKETS TOGETHER.
+echo ONE TOUCH STARTS IT ALL.
+map
+...............
+..fff.fff.fff..
+..fxf.fxf.fxf..
+..fff.fff.fff..
+...............
+.eeeeeexeeeeee.
+.eeeeeeeeeeeee.
+...............
+..c?c.....c!c..
+
+wall PIPEWORK
+echo SEALED BANKS. ONLY THE PIPES
+echo REACH INSIDE THEM.
+map
+...............
+.#####...#####.
+.#eee#...#ccc#.
+.#eQe#...#cPc#.
+.#eee#...#ccc#.
+.#####...#####.
+...............
+..p.........q..
+...............
+...eeeeeeeee...
+
+wall ROOTS
+echo THE SEEDS HAVE TAKEN ROOT
+echo AND THE WALL SINKS WITH THEM.
+static OUR ROOTS GO DEEP.
+opt descend=14
+map
+...............
+..eeeeeeeeeee..
+..eseeeeeeese..
+..eeeeeeeeeee..
+...............
+....ccccccc....
+....ccsc?cc....
+....ccccccc....
+
+wall CORE DUMP
+echo THE CORE DUMPED ITS MEMORY HERE.
+echo EVERYTHING IS IN IT. CAREFUL.
+opt dark
+map
+...............
+.l...........l.
+.b2e2e2x2e2e2b.
+.eeeeeeeeeeeee.
+.e/.........\e.
+.e...ffmff...e.
+.eeeeeeeeeeeee.
+...............
+...l...!...l...
+
+guardian THE FORKBOMB
+echo IT SPLITS EVERY TIME IT BREAKS.
+echo ONE, TWO, FOUR. BREAK THEM ALL.
+static WE ARE MANY.
+opt boss=forkbomb
+map
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+.e.?.e..!..e.?.
+
+# ---------------------------------------------------------------- zone 5
+# THE EDGE: beyond the Firewall, where the Static waits. Everything at once.
+
+wall BEYOND THE FIREWALL
+echo WE ARE OUTSIDE THE FIREWALL NOW.
+echo THIS IS WHERE THE WALLS ARE MADE.
+static YOU CAME OUT. GOOD.
+map
+#.............#
+#aaaaaaaaaaaaa#
+#a3a3a3a3a3a3a#
+#aaaaaaaaaaaaa#
+#.............#
+#...aaa?aaa...#
+#.............#
+#.kkk.....kkk.#
+
+wall WE FILL
+echo SEEDS EVERYWHERE. THEY ARE ITS
+echo HANDS. CUT THEM OFF.
+static WE FILL WHAT IS EMPTY.
+opt regrow=5
+map
+...............
+.aaa..aaa..aaa.
+.asa..asa..asa.
+.aaa..aaa..aaa.
+...............
+...aaa...aaa...
+...asa...asa...
+...aaa...aaa...
+...............
+.....k?!?k.....
+
+wall TIDE
+echo THE NOISE COMES IN LIKE A TIDE.
+opt descend=10 move=1:0.7 move=4:0.9
+static WE RISE. WE FALL. WE STAY.
+map
+.aaaaaaaaaaaaa.
+...aaaa........
+.k3k3k3k3k3k3k.
+...............
+......aaaaa....
+.2a2a2a2a2a2a2.
+
+wall TEETH
+echo IT HAS GROWN TEETH OF FIREWALL.
+echo IT LEARNED THAT FROM US.
+map
+...............
+.aaaaaaaaaaaaa.
+.aa?aaaaaaa?aa.
+...............
+./.\./.\./.\./.
+...............
+.ggggg###ggggg.
+...............
+..aaa..!..aaa..
+..aaa.....aaa..
+
+wall BLACKOUT
+echo IT HAS PUT OUT THE LIGHT.
+echo I AM STILL HERE.
+static NOTHING. NOTHING. NOTHING.
+opt dark
+map
+...............
+.l.....l.....l.
+.aaaaaaaaaaaaa.
+.aasaaaaaaasaa.
+.aaaaaaaaaaaaa.
+...............
+..aaa..s..aaa..
+...............
+.k.k.k.k.k.k.k.
+
+wall STORM WALL
+echo WIND, BELLS AND PIPES. IT USES
+echo EVERYTHING IT HAS SEEN.
+opt wind=1.1 bell=tempo
+map
+.......B.......
+..aaaaaaaaaaa..
+..#####.#####..
+..#aaa...aaa#..
+..#a?aaPaa?a#..
+..###########..
+...............
+...p...........
+...............
+..kkkk...kkkk..
+
+wall THE LAST WALL
+echo THE LAST WALL BEFORE IT.
+echo EVERYTHING YOU KNOW. TOGETHER.
+static YOU ARE ALMOST EMPTY, GUARDIAN.
+opt wind=0.6 bell=shift descend=16 move=9:0.6
+map
+.3s3.......3s3.
+.aaa.B...B.aaa.
+.x.a.......a.x.
+.aaagggmggga...
+...............
+.L.L.f.f.f.L.L.
+.aaaaaaaaaaaaa.
+.a?a/.....\a!a.
+.aaaaaaaaaaaaa.
+....kkkkkk.....
+...............
+.2.2.2.2.2.2.2.
+
+guardian THE STATIC
+echo IT IS HERE. ALL OF IT.
+echo ITS EYE OPENS AND SHUTS. NOW, NIRUX.
+static WE FILL WHAT IS EMPTY.
+static AND YOU ARE SO VERY EMPTY.
+opt boss=static
+map
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+...............
+..aa.......aa..
+...............
+...............
+.?...a.!.a...?.
