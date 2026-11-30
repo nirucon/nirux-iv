@@ -380,6 +380,36 @@ fn cron_bells_quicken_the_signal_or_shift_the_rows() {
     let mut rot2 = row2.clone();
     rot2.rotate_left(1);
     assert!(after == rot || after == rot2, "by one cell");
+    let mut w = World::new(find("BLACKOUT"), Difficulty::Normal, 3);
+    let (r, c) = (7, 7);
+    assert_eq!(w.cells[r][c].k, K::Bell);
+    let v = w.ball_speed();
+    w.damage(r, c, 1, false);
+    assert!(w.ball_speed() < v, "the kind bell slows it");
+}
+
+#[test]
+fn the_held_signal_rolls_along_the_shield_to_aim() {
+    let mut w = blank();
+    w.balls.clear();
+    w.spawn_held();
+    let off0 = w.balls[0].held.unwrap();
+    for _ in 0..4 {
+        w.step(&Ctl {
+            dx: 6.0,
+            ..Ctl::default()
+        });
+    }
+    let off1 = w.balls[0].held.unwrap();
+    assert!(
+        off1 < off0 - 3.0,
+        "rolled back as the shield moved: {off0} -> {off1}"
+    );
+    w.step(&Ctl {
+        press: true,
+        ..Ctl::default()
+    });
+    assert!(w.balls[0].dx < -0.1, "and it goes the way it was aimed");
 }
 
 #[test]
@@ -498,8 +528,9 @@ fn hold_catches_the_signal_and_a_click_lets_it_go() {
         dx: 20.0,
         ..Ctl::default()
     });
+    let off = w.balls[0].held.expect("still held");
     assert!(
-        (w.balls[0].x - (w.shield_x + 6.0)).abs() < 0.5,
+        (w.balls[0].x - (w.shield_x + off)).abs() < 0.01,
         "it rides along"
     );
     w.step(&Ctl {

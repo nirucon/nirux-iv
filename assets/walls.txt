@@ -292,7 +292,6 @@ map
 wall LOCKED CRYPT
 echo LOCKED. I CANNOT BREAK IT.
 echo A WEAPON CAN. FIND ONE.
-opt bell=tempo
 map
 ...............
 .LLLLLLLLLLLLL.
@@ -573,9 +572,10 @@ map
 
 wall BLACKOUT
 echo IT HAS PUT OUT THE LIGHT.
-echo I AM STILL HERE.
+echo I AM STILL HERE. RING THE
+echo BELL: IT SLOWS ME DOWN.
 static NOTHING. NOTHING. NOTHING.
-opt dark
+opt dark bell=slow
 map
 ...............
 .l.....l.....l.
@@ -584,7 +584,7 @@ map
 .aaaaaaaaaaaaa.
 ...............
 ..aaa..s..aaa..
-...............
+.......B.......
 .k.k.k.k.k.k.k.
 
 wall STORM WALL

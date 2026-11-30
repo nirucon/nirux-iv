@@ -781,6 +781,18 @@ fn balls(fb: &mut Fb, w: &World, t: u32) {
     let heavy = w.timer(T::Heavy) > 0;
     let pierce = w.timer(T::Pierce) > 0;
     for b in &w.balls {
+        // Waiting on the shield: a dotted line shows where it will go.
+        if let Some((dx, dy)) = w.launch_dir(b) {
+            for k in 2..9 {
+                let d = k as f32 * 4.0 + (t % 8) as f32 * 0.5;
+                let (x, y) = (b.x + dx * d, b.y + dy * d);
+                fb.set(
+                    x.round() as i32,
+                    y.round() as i32,
+                    if k % 2 == 0 { LGREEN } else { GREEN },
+                );
+            }
+        }
         for (k, &(px, py)) in b.trail.iter().enumerate().skip(1) {
             let c = if k < 3 { GREEN } else { DGREY };
             fb.set(px.round() as i32, py.round() as i32, c);

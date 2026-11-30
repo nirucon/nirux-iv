@@ -781,10 +781,12 @@ impl World {
             self.last_dir = self.shield_vx.signum();
         }
         self.shield_x = nx;
-        let (sx, hw2) = (self.shield_x, hw);
+        let (sx, hw2, vx) = (self.shield_x, hw, self.shield_vx);
         for b in self.balls.iter_mut() {
             if let Some(off) = b.held {
-                let off = off.clamp(-hw2, hw2);
+                // The signal rolls along the shield against its motion:
+                // that is how it is aimed before it is let go.
+                let off = (off - vx * 0.35).clamp(-hw2 + 1.0, hw2 - 1.0);
                 b.held = Some(off);
                 b.x = sx + off;
                 b.y = SHIELD_Y - 3.0;
@@ -792,20 +794,25 @@ impl World {
         }
     }
 
+    /// Where a signal waiting on the shield will go when let go.
+    pub fn launch_dir(&self, b: &Ball) -> Option<(f32, f32)> {
+        let off = b.held?;
+        let mut u = (off / self.half_w()).clamp(-1.0, 1.0);
+        if u.abs() < 0.15 {
+            u = 0.3 * self.last_dir;
+        }
+        Some((u.sin(), -u.cos()))
+    }
+
     /// Let go of every signal on the shield; true if there was one.
     fn launch(&mut self) -> bool {
-        let hw = self.half_w();
         let mut any = false;
-        let last = self.last_dir;
-        for b in self.balls.iter_mut() {
-            if let Some(off) = b.held.take() {
-                let mut u = (off / hw).clamp(-1.0, 1.0);
-                if u.abs() < 0.15 {
-                    u = 0.3 * last;
-                }
-                let a = u * 1.0;
-                b.dx = a.sin();
-                b.dy = -a.cos();
+        for i in 0..self.balls.len() {
+            if let Some((dx, dy)) = self.launch_dir(&self.balls[i]) {
+                let b = &mut self.balls[i];
+                b.held = None;
+                b.dx = dx;
+                b.dy = dy;
                 b.held_t = 0;
                 any = true;
             }
@@ -979,18 +986,15 @@ impl World {
         if self.balls[i].held.is_some() {
             // ECHO does not wait forever.
             let wait = if self.timer(T::Hold) > 0 { 180 } else { 300 };
-            let last = self.last_dir;
-            let b = &mut self.balls[i];
-            b.held_t += 1;
-            if b.held_t > wait {
-                let off = b.held.unwrap_or(0.0);
-                b.held = Some(off);
-                let u = (off / hw).clamp(-1.0, 1.0);
-                let u = if u.abs() < 0.15 { 0.3 * last } else { u };
-                b.held = None;
-                b.dx = u.sin();
-                b.dy = -u.cos();
-                self.sfx(Sfx::Launch);
+            self.balls[i].held_t += 1;
+            if self.balls[i].held_t > wait {
+                if let Some((dx, dy)) = self.launch_dir(&self.balls[i]) {
+                    let b = &mut self.balls[i];
+                    b.held = None;
+                    b.dx = dx;
+                    b.dy = dy;
+                    self.sfx(Sfx::Launch);
+                }
             }
             return;
         }
@@ -1443,12 +1447,17 @@ impl World {
         self.sfx(Sfx::Bell);
         self.ev(Ev::Ring);
         match self.def.bell {
-            Bell::Tempo => self.set_timer(T::Tempo, 360),
-            Bell::Shift | Bell::None => {
-                if self.def.bell == Bell::Shift {
-                    self.shift_rows();
-                }
+            Bell::Tempo => {
+                self.set_timer(T::Slow, 0);
+                self.set_timer(T::Tempo, 360);
             }
+            Bell::Slow => {
+                self.set_timer(T::Tempo, 0);
+                self.set_timer(T::Fast, 0);
+                self.set_timer(T::Slow, 300);
+            }
+            Bell::Shift => self.shift_rows(),
+            Bell::None => {}
         }
     }
 

@@ -13,8 +13,8 @@ The first release of NIRUX IV - THE FIREWALL, the whole game.
   own colours, background and song. Every wall brings something: noise
   and hardened noise, firewall stones, static seeds that regrow noise,
   forks, explosive packets, mirrors, deflectors, bit bricks, locks for
-  the weapons, portals, cron bells that quicken the signal or shift the
-  rows, glass, lamps; wind, darkness with the visor's light, drifting
+  the weapons, portals, cron bells that quicken or slow the signal or
+  shift the rows, glass, lamps; wind, darkness with the visor's light, drifting
   rows and walls that sink.
 - Five guardians fought with the signal: the Breacher, the Sandglass, the
   Bell Daemon, the Forkbomb and the Static itself, each with a weak point,
@@ -24,6 +24,9 @@ The first release of NIRUX IV - THE FIREWALL, the whole game.
   fork, echo hold, wide shield, slow clock, pierce, heavy signal, magnet,
   shield floor and scarf; shrink, reverse, fast signal and fog; the visor
   beam, the charged pulse, homing bits and the Reaper's scythe.
+- A signal waiting on the shield rolls along it as the shield moves, with
+  a dotted line showing where it will go: that is how it is aimed, at
+  the start of a life and with Echo hold.
 - The mouse is the way to play: the pointer is held while a wall is
   played and only its motion counts (XInput2 raw motion, or a warped
   pointer), with a sensitivity setting. The keyboard (with acceleration)

@@ -17,7 +17,8 @@
 //! ```
 //!
 //! Options: `dark`, `wind=STRENGTH`, `descend=SECONDS`, `move=ROW:SPEED`
-//! (more than one), `bell=shift` or `bell=tempo`, `regrow=SECONDS` and
+//! (more than one), `bell=shift`, `bell=tempo` or `bell=slow`,
+//! `regrow=SECONDS` and
 //! `boss=breacher|sandglass|bell|forkbomb|static`.
 use std::sync::OnceLock;
 
@@ -33,6 +34,8 @@ pub enum Bell {
     Shift,
     /// Every ring speeds the signal up for a while.
     Tempo,
+    /// Every ring slows the signal down for a while.
+    Slow,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -253,6 +256,7 @@ pub fn parse(text: &str) -> Result<Vec<WallDef>, String> {
                                     w.bell = match v {
                                         "shift" => Bell::Shift,
                                         "tempo" => Bell::Tempo,
+                                        "slow" => Bell::Slow,
                                         _ => return Err(err(o)),
                                     }
                                 }

@@ -91,6 +91,14 @@ best game:
   weapon button in the help). Menus take the wheel and clicks. The
   keyboard accelerates from 2 to 7 pixels a frame; the stick is analog
   with a quadratic curve.
+- **Aiming.** A signal waiting on the shield (at the start of a life, or
+  caught with Echo hold) rolls along the beam against the shield's
+  motion, and a dotted line shows the launch. Where it sits decides the
+  angle, as with a bounce. It goes by itself after five seconds (three
+  with Echo hold).
+- **Cron bells** quicken the signal (Cron, Storm Wall), slow it
+  (Blackout, a kind bell in the dark) or shift every row a cell, each
+  row the other way (Bell Tower, Midnight, The Last Wall).
 - **Continue.** Game over offers to continue from the first wall of the
   zone with a whole scarf and the score from zero.
 - **The final moment.** When the Static falls the music changes to "The

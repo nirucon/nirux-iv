@@ -56,7 +56,9 @@ design and the choices behind it are in [docs/DESIGN.md](docs/DESIGN.md).
 
 Steer the shield under ECHO's signal and send it into the walls of noise.
 Where it lands on the shield decides where it goes: the middle sends it
-straight up, the ends at a steep angle. Break every brick that can break
+straight up, the ends at a steep angle. While the signal waits on the
+shield it rolls along it as the shield moves, and a dotted line shows
+where it will go when you let it go. Break every brick that can break
 to bring a wall down. The signal speeds up as the bricks fall.
 
 - **The scarf is your life.** Every signal lost burns a piece of it, on
@@ -92,8 +94,8 @@ to bring a wall down. The signal speeds up as the bricks fall.
 - **Bit bricks** drop bits to catch on the shield for points.
 - **Locks** only break to a weapon.
 - **Portals** carry the signal to their partner.
-- **Cron bells** ring when hit: some quicken the signal for a while,
-  some shift every row a cell.
+- **Cron bells** ring when hit: some quicken the signal for a while, one
+  slows it, some shift every row a cell.
 - **Glass** lets the signal through, bends it and shatters.
 - **Lamps** stay lit in the dark walls.
 
@@ -112,7 +114,7 @@ one lasts.
 | Icon | Name | What it does |
 | --- | --- | --- |
 | three lines meeting | Fork | every signal becomes three |
-| a cup | Echo hold | the shield catches the signal; click to let it go |
+| a cup | Echo hold | the shield catches the signal; aim, then click to let it go |
 | arrows out | Wide shield | a wider shield |
 | a clock | Slow clock | a slower signal |
 | an arrow through a bar | Pierce | the signal goes through bricks |
