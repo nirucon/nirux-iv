@@ -53,7 +53,7 @@ jobs:
           HOME="$T" bash ./uninstall.sh --purge
           test ! -e "$T/.local/bin/nirux-iv"
       - name: Shell scripts
-        run: bash -n install.sh && bash -n uninstall.sh && sh -n tests/xvfb.sh
+        run: bash -n install.sh && bash -n uninstall.sh && bash -n tools/bundle.sh && sh -n tests/xvfb.sh
       - name: Keep the trace of a failed run
         if: failure()
         uses: actions/upload-artifact@v4
