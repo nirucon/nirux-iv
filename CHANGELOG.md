@@ -1,6 +1,6 @@
 # Changelog
 
-# Unreleased
+# NIRUX IV 0.1.2
 
 - Releases also publish the program, its desktop entry and icon as separate assets
   with `SHA256SUMS` over every asset and a `nirux-app` descriptor, so
